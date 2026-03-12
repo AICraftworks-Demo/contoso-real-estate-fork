@@ -1,0 +1,30 @@
+# AgentCraftworks Configuration
+# Brownfield onboarding — progressive trust with environment caps
+
+engagement:
+  level: peer-programmer       # Current team-wide setting
+  progression:
+    - observer                 # Week 1: scan-only insights
+    - advisor                  # Week 2: code reviews, no writes
+    - peer-programmer          # Week 3+: write code, human merges
+
+routing:
+  use_codeowners: true         # Route via .github/CODEOWNERS
+
+environments:
+  production:
+    max_level: peer-programmer # Platform-enforced ceiling
+    require_human_approval:
+      - pull_request           # Every PR needs sign-off
+      - merge                  # Every merge needs sign-off
+      - deployment             # Every deploy needs sign-off
+  staging:
+    max_level: peer-programmer
+    require_human_approval:
+      - deployment
+  development:
+    max_level: full-agent-team # Full autonomy in dev
+
+notifications:
+  handoff_timeout: 4h          # Alert if no response in 4 hours
+  escalation: team-leads       # Escalate stale handoffs
